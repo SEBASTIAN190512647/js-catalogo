@@ -4,15 +4,14 @@
     "categoria": "nfc",
     "etiqueta": "NFC Smart",
     "titulo": "Tarjeta de Presentación NFC Personalizada",
-    "descripcion": "Comparte tu contacto, WhatsApp, Instagram y links de pago Deuna! con un solo toque. Interfaz y procedimientos incluidos en la compra del ticket.",
-    "keywords": ["targeta", "contacto", "negocio", "digital", "qr", "chip", "inteligente"],
+    "descripcion": "Comparte tu contacto, WhatsApp, Instagram y links de pago Deuna! con un solo toque. Interfaz y procedimientos incluidos en la compra.",
+    "keywords": ["tarjeta", "targeta", "contacto", "negocio", "digital", "qr", "chip", "inteligente"],
     "detalles": [
       "Interfaz digital personalizada y procedimientos incluidos en la compra.",
       "Programación lista para compartir contacto (vCard), redes sociales y link Deuna!.",
       "Compatible con Android y iPhone sin necesidad de instalar apps.",
       "Entrega y prueba presencial en Chone."
     ],
-    
     "precio": 15.00,
     "imagen": "descripciones/assets/img/tarjeta-nfc.jpg",
     "destacado": true
@@ -23,7 +22,12 @@
     "etiqueta": "NFC Negocios",
     "titulo": "Stickers / Tags NFC para Locales Comerciales",
     "descripcion": "Ideal para barberías, cafeterías o tiendas: conecta clientes a tu Wi-Fi, menú digital o pagos rápidos sin fricción.",
-    "keywords": ["targeta", "contacto", "negocio", "digital", "qr", "chip", "inteligente"],
+    "keywords": ["sticker", "tag", "wifi", "menu", "negocio", "digital", "qr", "chip"],
+    "detalles": [
+      "Programación a medida (Wi-Fi, menú, redes o pagos).",
+      "Instalación rápida en mostrador, mesa o vitrina.",
+      "Resistentes al uso diario en locales."
+    ],
     "precio": 8.00,
     "imagen": "descripciones/assets/img/sticker-nfc.jpg",
     "destacado": false
@@ -35,6 +39,11 @@
     "titulo": "Landing Page / Catálogo Web Profesional",
     "descripcion": "Diseño moderno, rápido y adaptado a celulares con botones directos a WhatsApp para impulsar tu negocio o marca personal.",
     "keywords": ["landing page", "catalogo web", "pagina web", "diseño web", "celulares", "whatsapp", "negocio", "marca personal"],
+    "detalles": [
+      "Diseño responsive (móvil, tablet y PC).",
+      "Catálogo o landing con CTA a WhatsApp.",
+      "Entrega lista para publicar y ajustes iniciales incluidos."
+    ],
     "precio": 60.00,
     "imagen": "descripciones/assets/img/desarrollo-web.jpg",
     "destacado": true
@@ -45,8 +54,13 @@
     "etiqueta": "Sistemas & Apps",
     "titulo": "Desarrollo de Sistemas Web a Medida",
     "descripcion": "Sistemas de gestión, inventarios, control de mantenimiento y paneles administrativos hechos con Python, Django y bases de datos relacionales.",
-    "precio": 150.00,
     "keywords": ["sistemas", "aplicaciones", "web", "python", "django", "bases de datos", "inventarios", "control"],
+    "detalles": [
+      "Análisis de procesos y diseño de flujo a medida.",
+      "Backend con Python/Django y base de datos relacional.",
+      "Panel administrativo y capacitación básica de uso."
+    ],
+    "precio": 150.00,
     "imagen": "descripciones/assets/img/desarrollo-web.jpg",
     "destacado": false
   },
@@ -57,6 +71,11 @@
     "titulo": "Limpieza de Datos y Dashboards Interactivos",
     "descripcion": "Transformo tus hojas de cálculo o bases de datos en reportes visuales claros (Excel avanzado, Python/Pandas, Power BI) para tomar mejores decisiones.",
     "keywords": ["datos", "data", "analisis", "excel", "power bi", "python", "pandas", "dashboards"],
+    "detalles": [
+      "Limpieza y estructuración de datos.",
+      "Dashboards en Excel, Python/Pandas o Power BI.",
+      "Entrega con explicación de métricas clave."
+    ],
     "precio": 40.00,
     "imagen": "descripciones/assets/img/analisis-datos.jpg",
     "destacado": true
@@ -66,8 +85,13 @@
     "categoria": "soporte",
     "etiqueta": "Soporte PC",
     "titulo": "Mantenimiento y Optimización de PC",
-    "descripcion": "formateo limpio, optimización del sistema e instalación de paquetes Office en Chone.",
-    "keywords": ["pc", "computadora", "ordenador", "laptop", "portatil", "formateo", "mantenimiento", "optimización"],
+    "descripcion": "Formateo limpio, optimización del sistema e instalación de paquetes Office en Chone.",
+    "keywords": ["pc", "computadora", "ordenador", "laptop", "portatil", "formateo", "mantenimiento", "optimizacion"],
+    "detalles": [
+      "Formateo e instalación limpia del sistema.",
+      "Optimización de arranque y rendimiento.",
+      "Instalación de Office y drivers esenciales."
+    ],
     "precio": 10.00,
     "imagen": "descripciones/assets/img/soporte-pc.jpg",
     "destacado": false
@@ -79,6 +103,11 @@
     "titulo": "Soporte Técnico y Software para Teléfonos",
     "descripcion": "Diagnóstico de fallos, restauración de sistema, modo recuperación (iOS/Android), respaldo de información y configuración avanzada de dispositivos.",
     "keywords": ["celular", "telefono", "tlf", "iphone", "android", "pantalla", "reparacion"],
+    "detalles": [
+      "Diagnóstico de fallos de software.",
+      "Restauración / modo recuperación iOS o Android.",
+      "Respaldo de información y configuración avanzada."
+    ],
     "precio": 15.00,
     "imagen": "descripciones/assets/img/soporte-tlf.jpg",
     "destacado": false
@@ -89,9 +118,14 @@
     "etiqueta": "Hecho a Mano",
     "titulo": "Figuras Personalizadas en Limpiapipas",
     "descripcion": "Diseños artesanales únicos hechos 100% con limpiapipas (personajes de Studio Ghibli como Susuwatari, detalles y pedidos personalizados), entre otros.",
-    "keywords": ["artesania", "hecho a mano", "manualidades", "limpiapipas", "figuras", "decoracion"],
+    "keywords": ["artesania", "hecho a mano", "manualidades", "limpiapipas", "figuras", "decoracion", "ghibli"],
+    "detalles": [
+      "Figuras 100% hechas a mano con limpiapipas.",
+      "Pedidos personalizados (personajes, colores, tamaño).",
+      "Ideal para regalos y decoración."
+    ],
     "precio": 5.00,
     "imagen": "descripciones/assets/img/limpiapipas.jpg",
-    "destacado": false
+    "destacado": true
   }
 ]
