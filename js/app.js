@@ -119,8 +119,8 @@ function renderizarProductos(lista) {
       <div class="cursor-pointer btn-detalle" data-id="${prod.id}">
         <div class="aspect-video bg-neutral-800 overflow-hidden relative">
           <img src="${prod.imagen}" alt="${prod.titulo}" 
-               onerror="this.src='https://placehold.co/600x400/171717/f97316?text=JS+Tech'"
-               class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              onerror="this.src='https://placehold.co/600x400/171717/f97316?text=JS+Tech'"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500" />
           <span class="absolute top-3 right-3 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-neutral-950/80 text-orange-400 border border-orange-500/30">
             ${prod.etiqueta || prod.categoria}
           </span>
@@ -135,7 +135,7 @@ function renderizarProductos(lista) {
       <div class="px-5 pb-5 pt-3 border-t border-neutral-800/60 flex items-center justify-between">
         <span class="text-xl font-extrabold text-orange-400">${textoPrecio}</span>
         <a href="${urlWhatsApp}" target="_blank" rel="noopener noreferrer"
-           class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-neutral-950 font-bold text-sm transition">
+          class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-neutral-950 font-bold text-sm transition">
           Pedir
         </a>
       </div>
@@ -176,7 +176,7 @@ function abrirModal(idProducto) {
           <span class="text-2xl font-black text-orange-400">${textoPrecio}</span>
         </div>
         <a href="${urlWhatsApp}" target="_blank" rel="noopener noreferrer"
-           class="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-neutral-950 font-bold text-sm transition">
+          class="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-neutral-950 font-bold text-sm transition">
           Solicitar por WhatsApp
         </a>
       </div>
@@ -216,6 +216,88 @@ gridContainer.addEventListener('click', (e) => {
 // Cerrar modal al hacer clic fuera de la caja
 modal.addEventListener('click', (e) => {
   if (e.target === modal) modal.close();
+});
+
+// === LÓGICA DEL CARRUSEL ORBITAL 3D ===
+let anguloActual = 0;
+let giroAutomatico = true;
+let intervaloOrbita = null;
+
+function inicializarOrbita(productos) {
+  const carrusel = document.getElementById('orbita-carrusel');
+  if (!carrusel || productos.length === 0) return;
+
+  // Tomamos hasta 6 productos para que la órbita tenga buen espaciado
+  const itemsOrbita = productos.slice(0, 6);
+  const total = itemsOrbita.length;
+  const pasoAngulo = 360 / total;
+  // Radio calculado con trigonometría según el ancho de pantalla
+  const radio = window.innerWidth < 640 ? 190 : 280;
+
+  carrusel.innerHTML = '';
+
+  itemsOrbita.forEach((prod, index) => {
+    const angulo = index * pasoAngulo;
+    const item = document.createElement('div');
+    item.className = 'orbita-item rounded-2xl bg-neutral-900/90 border border-neutral-700/80 hover:border-orange-500 overflow-hidden shadow-2xl cursor-pointer flex flex-col justify-between backdrop-blur-md';
+    item.style.transform = `rotateY(${angulo}deg) translateZ(${radio}px)`;
+
+    item.innerHTML = `
+      <div class="h-36 sm:h-40 overflow-hidden relative">
+        <img src="${prod.imagen}" alt="${prod.titulo}" 
+             onerror="this.src='https://placehold.co/400x300/171717/f97316?text=JS'"
+             class="w-full h-full object-cover" />
+        <span class="absolute top-2 left-2 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-black/75 text-orange-400">
+          ${prod.etiqueta || prod.categoria}
+        </span>
+      </div>
+      <div class="p-3 text-center">
+        <h3 class="text-xs sm:text-sm font-bold text-white line-clamp-1">${prod.titulo}</h3>
+        <span class="text-sm font-extrabold text-orange-400">${obtenerTextoPrecio(prod)}</span>
+      </div>
+    `;
+
+    // Al hacer clic en un planeta/producto de la órbita, abre su modal de detalles
+    item.addEventListener('click', () => abrirModal(prod.id));
+    carrusel.appendChild(item);
+  });
+
+  const rotar = (delta) => {
+    anguloActual += delta;
+    carrusel.style.transform = `rotateY(${anguloActual}deg)`;
+  };
+
+  document.getElementById('orbita-prev')?.addEventListener('click', () => rotar(pasoAngulo));
+  document.getElementById('orbita-next')?.addEventListener('click', () => rotar(-pasoAngulo));
+
+  const btnToggle = document.getElementById('orbita-toggle');
+  btnToggle?.addEventListener('click', () => {
+    giroAutomatico = !giroAutomatico;
+    btnToggle.textContent = giroAutomatico ? 'Pausar giro' : 'Reanudar giro';
+  });
+
+  // Soporte táctil (deslizar con el dedo en el celular)
+  let inicioX = 0;
+  carrusel.parentElement.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
+  carrusel.parentElement.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].clientX - inicioX;
+    if (Math.abs(diff) > 30) rotar(diff > 0 ? pasoAngulo : -pasoAngulo);
+  });
+
+  // Giro continuo suave cada 3.2 segundos
+  clearInterval(intervaloOrbita);
+  intervaloOrbita = setInterval(() => {
+    if (giroAutomatico) rotar(-pasoAngulo);
+  }, 3200);
+}
+
+// === EFECTO DE LUZ MAGNÉTICA EN LAS TARJETAS DEL CATÁLOGO ===
+gridContainer.addEventListener('mousemove', (e) => {
+  const card = e.target.closest('.card-dinamica');
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+  card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
 });
 
 cargarProductos();

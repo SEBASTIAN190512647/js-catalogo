@@ -54,6 +54,35 @@
         </svg>
       </div>
     </div>
+    <!-- Escenario Orbital 3D (Productos Estrella) -->
+    <section aria-label="Productos destacados en órbita" class="mb-14">
+      <div class="text-center mb-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Explora en 360°</span>
+      </div>
+
+      <div class="orbita-escena relative h-[340px] sm:h-[380px] flex items-center justify-center overflow-hidden select-none">
+        <!-- Núcleo gravitatorio central JS -->
+        <div class="nucleo-gravitatorio absolute w-28 h-28 rounded-full bg-gradient-to-tr from-red-600/30 via-orange-500/20 to-amber-400/10 blur-xl pointer-events-none"></div>
+        
+        <!-- Carrusel 3D giratorio -->
+        <div id="orbita-carrusel" class="orbita-carrusel relative w-52 h-64 sm:w-60 sm:h-72">
+          <!-- Se inyecta dinámicamente desde app.js -->
+        </div>
+      </div>
+
+      <!-- Controles de Órbita -->
+      <div class="flex items-center justify-center gap-4 mt-2">
+        <button id="orbita-prev" class="px-4 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 hover:border-orange-500 text-xs font-semibold text-neutral-300 transition">
+          ← Anterior
+        </button>
+        <button id="orbita-toggle" class="px-3 py-1.5 rounded-full bg-neutral-900/60 border border-neutral-800 text-xs text-orange-400">
+          Pausar giro
+        </button>
+        <button id="orbita-next" class="px-4 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 hover:border-orange-500 text-xs font-semibold text-neutral-300 transition">
+          Siguiente →
+        </button>
+      </div>
+    </section>
 
     <!-- Filtros de Categoría -->
     <nav aria-label="Filtros de productos" class="flex flex-wrap justify-center gap-2 mb-10" id="filtros-container">
